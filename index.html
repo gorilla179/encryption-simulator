@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encryption Simulator</title>
+
+<style>
+body {
+    background: #080808;
+    color: #00ff66;
+    font-family: Consolas, monospace;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    border: 1px solid #00ff66;
+    padding: 25px;
+    box-shadow: 0 0 20px #00ff6633;
+}
+
+h1 {
+    text-shadow: 0 0 12px #00ff66;
+}
+
+textarea {
+    width: 95%;
+    height: 110px;
+    background: #111;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    padding: 10px;
+    font-family: Consolas, monospace;
+    margin: 10px 0;
+}
+
+button {
+    background: #00aa44;
+    color: black;
+    border: none;
+    padding: 12px 25px;
+    margin: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #00ff66;
+}
+
+#status {
+    color: white;
+    margin: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>ENCRYPTION SIMULATOR</h1>
+<p>SAFE ENCRYPTION DEMONSTRATION</p>
+
+<h3>Original text</h3>
+<textarea id="input" placeholder="Write your message here..."></textarea>
+
+<br>
+
+<button onclick="encrypt()">ENCRYPT</button>
+<button onclick="decrypt()">DECRYPT</button>
+
+<h3>Result</h3>
+<textarea id="output" placeholder="Result appears here..."></textarea>
+
+<p id="status">SYSTEM READY</p>
+
+</div>
+
+<script>
+function encrypt() {
+    const text = document.getElementById("input").value;
+
+    if (!text) {
+        document.getElementById("status").textContent =
+            "ERROR: No text entered";
+        return;
+    }
+
+    const encoded = btoa(
+        unescape(encodeURIComponent(text))
+    );
+
+    document.getElementById("output").value = encoded;
+    document.getElementById("status").textContent =
+        "TEXT ENCODED SUCCESSFULLY";
+}
+
+function decrypt() {
+    try {
+        const text = document.getElementById("output").value;
+
+        const decoded = decodeURIComponent(
+            escape(atob(text))
+        );
+
+        document.getElementById("input").value = decoded;
+        document.getElementById("status").textContent =
+            "TEXT DECODED SUCCESSFULLY";
+    } catch {
+        document.getElementById("status").textContent =
+            "ERROR: Invalid encoded text";
+    }
+}
+</script>
+</body>
+</html>
